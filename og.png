@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Consumer-focused tracking of U.S. balcony and plug-in solar laws, products, and practical learning resources.">
+    <meta name="theme-color" content="#092c39">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Balcony Solar Beat">
+    <meta property="og:description" content="Track U.S. plug-in solar laws, suitable products, and practical consumer learning.">
+    <meta property="og:image" content="og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Balcony Solar Beat">
+    <meta name="twitter:description" content="Track U.S. plug-in solar laws, suitable products, and practical consumer learning.">
+    <meta name="twitter:image" content="og.png">
+    <title>Balcony Solar Beat</title>
+    <link rel="preconnect" href="https://cdn.plot.ly">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="https://cdn.plot.ly/plotly-3.1.0.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Balcony Solar Beat home">
+        <span class="brand-mark" aria-hidden="true">☀</span>
+        <span>Balcony Solar Beat</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#map-section">Legal map</a>
+        <a href="#legislation">Legislation</a>
+        <a href="#products">Products</a>
+        <a href="#learn">Learn</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">Small systems. Clear information.</p>
+          <h1>Can you plug solar into your home?</h1>
+          <p class="lede">Follow U.S. balcony and plug-in solar laws, suitable microinverters and portable panels, and the best consumer-friendly explanations—all in one place.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#map-section">Explore the legal map</a>
+            <a class="button secondary" href="#latest">See what’s new</a>
+          </div>
+          <p class="updated" id="last-updated">Loading the latest research…</p>
+        </div>
+        <aside class="definition-card">
+          <p class="card-kicker">What we mean by balcony solar</p>
+          <p>A residential system using portable or mountable panels and a suitable microinverter, connected through a normal household branch-circuit receptacle.</p>
+          <p class="fine-print">This site provides general information, not legal or electrical advice.</p>
+        </aside>
+      </section>
+
+      <section class="stats" aria-label="National status summary">
+        <article><strong id="stat-legal">—</strong><span>Authorized</span></article>
+        <article><strong id="stat-considering">—</strong><span>Under consideration</span></article>
+        <article><strong id="stat-illegal">—</strong><span>Expressly prohibited</span></article>
+        <article><strong id="stat-unknown">—</strong><span>Not clearly determined</span></article>
+      </section>
+
+      <section class="section map-section" id="map-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">State of the states</p>
+            <h2>U.S. legal status map</h2>
+          </div>
+          <label class="search-label">
+            <span>Find a jurisdiction</span>
+            <input id="jurisdiction-search" type="search" placeholder="State or territory" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="legend" aria-label="Map legend">
+          <span><i class="dot legal"></i>Authorized</span>
+          <span><i class="dot considering"></i>Under consideration</span>
+          <span><i class="dot illegal"></i>Expressly prohibited</span>
+          <span><i class="dot unknown"></i>No clear determination</span>
+        </div>
+
+        <div class="map-layout">
+          <div class="map-card">
+            <div id="us-map" role="img" aria-label="Color-coded map of balcony solar legal status in U.S. states and Washington, DC"></div>
+            <div id="map-fallback" class="map-fallback" hidden>The interactive map could not load. Use the complete jurisdiction list below.</div>
+            <div class="territory-insets" id="territory-insets" aria-label="U.S. territory status"></div>
+          </div>
+
+          <aside class="detail-panel" id="jurisdiction-detail" aria-live="polite">
+            <p class="card-kicker">Select a jurisdiction</p>
+            <h3>Click the map or territory cards</h3>
+            <p>We’ll show the evidence, important conditions, legislation dates, and when the status was last checked.</p>
+          </aside>
+        </div>
+
+        <details class="all-jurisdictions">
+          <summary>View all states, DC, and territories</summary>
+          <div class="jurisdiction-grid" id="jurisdiction-grid"></div>
+        </details>
+      </section>
+
+      <section class="section latest-section" id="latest">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Daily scan</p>
+            <h2>What’s new</h2>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filter latest articles">
+            <button class="filter active" data-category="all">All</button>
+            <button class="filter" data-category="legislation">Laws</button>
+            <button class="filter" data-category="microinverter">Products</button>
+            <button class="filter" data-category="explainer">Explainers</button>
+            <button class="filter" data-category="safety">Safety</button>
+          </div>
+        </div>
+        <div class="card-grid" id="latest-grid"><p class="empty-state">Loading recent coverage…</p></div>
+      </section>
+
+      <section class="section split-section" id="legislation">
+        <div>
+          <p class="eyebrow">Legislative watch</p>
+          <h2>Measures in motion</h2>
+          <p class="section-intro">Bills, formal studies, and rulemakings that could change what residents are allowed to use.</p>
+        </div>
+        <div class="stack" id="legislation-list"><p class="empty-state">Loading legislation…</p></div>
+      </section>
+
+      <section class="section" id="products">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Hardware watch</p>
+            <h2>Balcony-solar-suitable products</h2>
+          </div>
+          <p class="section-note">Inclusion is informational, not an endorsement.</p>
+        </div>
+        <div class="product-grid" id="product-grid"><p class="empty-state">Loading verified products…</p></div>
+      </section>
+
+      <section class="section learn-section" id="learn">
+        <div>
+          <p class="eyebrow">Learn without the sales pitch</p>
+          <h2>How it works—and what to watch for</h2>
+        </div>
+        <div class="learning-topics">
+          <article><span>01</span><h3>Understand the system</h3><p>Panels make DC electricity; a suitable microinverter converts it for household use.</p></article>
+          <article><span>02</span><h3>Check the rules</h3><p>State law is only one layer. Product listings, leases, building rules, and utility requirements can also matter.</p></article>
+          <article><span>03</span><h3>Respect electrical limits</h3><p>Use listed equipment as directed and seek qualified help when codes or product instructions require it.</p></article>
+        </div>
+      </section>
+
+      <section class="section military-section" id="military">
+        <div>
+          <p class="eyebrow">Military housing</p>
+          <h2>Rules may vary by installation and housing operator</h2>
+        </div>
+        <div id="military-content"><p class="empty-state">Loading available military housing guidance…</p></div>
+      </section>
+
+      <section class="methodology" id="methodology">
+        <h2>How statuses are assigned</h2>
+        <p>Authorized, under-consideration, and prohibited classifications require supporting primary sources. If the evidence is incomplete, conflicting, local-only, or utility-specific, the map remains gray. Every record includes its source links and verification date.</p>
+        <p>Automated research runs daily. Source material can change, and this resource should not replace advice from your utility, housing provider, local authority, electrician, or attorney.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p><strong>Balcony Solar Beat</strong></p>
+      <p>Open, sourced information for curious consumers and small-solar enthusiasts.</p>
+      <a href="#methodology">Methodology</a>
+    </footer>
+  </body>
+</html>

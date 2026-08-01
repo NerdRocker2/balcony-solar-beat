@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-08-01T18:39:34+00:00",
+  "title": "Balcony Solar Beat",
+  "summary": "Consumer-focused tracking of U.S. plug-in solar legality, products, and practical learning resources.",
+  "jurisdiction_counts": {
+    "under_consideration": 0,
+    "unknown": 56,
+    "legal": 0,
+    "illegal": 0
+  },
+  "changes": [],
+  "active_legislation": [],
+  "latest_articles": []
+}
